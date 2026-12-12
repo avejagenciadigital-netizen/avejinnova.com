@@ -1,0 +1,29 @@
+(function(){
+ var WA='573138287521';
+ document.querySelectorAll('[data-wa]').forEach(function(a){a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(a.getAttribute('data-wa'))});
+ var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1}):null;
+ document.querySelectorAll('.reveal').forEach(function(el){io?io.observe(el):el.classList.add('in')});
+ // antes / despues
+ document.querySelectorAll('.ba').forEach(function(b){var r=b.querySelector('input'),af=b.querySelector('.after'),bar=b.querySelector('.bar'),g=b.querySelector('.grip');
+  function f(){var v=r.value;af.style.clipPath='inset(0 0 0 '+v+'%)';bar.style.left=v+'%';g.style.left=v+'%'}r.addEventListener('input',f);f()});
+ // precios por region (tomados de la web actual y de /servicios)
+ var PRECIOS={
+  ie:{latam:'US$12,99',eu:'15,99 €',us:'US$19,99'},
+  pro:{latam:'US$24,99',eu:'32,99 €',us:'US$39,99'},
+  premium:{latam:'US$45,99',eu:'59,99 €',us:'US$69,99'},
+  web:{latam:'US$100',eu:'130 €',us:'US$170'},
+  bot:{latam:'US$150',eu:'195 €',us:'US$255'}
+ };
+ var btns=[].slice.call(document.querySelectorAll('[data-region]'));
+ if(!btns.length)return;
+ function guess(){try{var s=localStorage.getItem('avej-region');if(s)return s}catch(e){}
+  var tz=(Intl.DateTimeFormat().resolvedOptions().timeZone||'');
+  if(/^Europe\//.test(tz))return 'eu';
+  if(/^America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Anchorage|Detroit|Toronto|Vancouver|Edmonton|Winnipeg|Halifax|Regina|St_Johns|Indiana|Kentucky|Boise)/.test(tz))return 'us';
+  return 'latam'}
+ function set(r){btns.forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-region')===r))});
+  document.querySelectorAll('[data-price]').forEach(function(el){var p=PRECIOS[el.getAttribute('data-price')];if(p)el.textContent=p[r]});
+  try{localStorage.setItem('avej-region',r)}catch(e){}}
+ btns.forEach(function(b){b.addEventListener('click',function(){set(b.getAttribute('data-region'))})});
+ set(guess());
+})();
