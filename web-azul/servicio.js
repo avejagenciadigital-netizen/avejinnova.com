@@ -19,7 +19,11 @@
   bot:{latam:'US$150',eu:'195 €',us:'US$255'},
   ag1:{latam:'US$250',eu:'325 €',us:'US$425'},
   ag2:{latam:'US$450',eu:'585 €',us:'US$765'},
-  ag3:{latam:'US$900',eu:'1.170 €',us:'US$1.530'}
+  ag3:{latam:'US$900',eu:'1.170 €',us:'US$1.530'},
+  hogar:{latam:'US$24,99',eu:'32,99 €',us:'US$39,99'},
+  auto:{latam:'US$140',eu:'182 €',us:'US$238'},
+  google:{latam:'US$100',eu:'130 €',us:'US$170'},
+  ads:{latam:'US$120',eu:'156 €',us:'US$204'}
  };
  var btns=[].slice.call(document.querySelectorAll('[data-region]'));
  if(!btns.length)return;
