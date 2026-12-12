@@ -16,7 +16,10 @@
   premium:{latam:'US$45,99',eu:'59,99 €',us:'US$69,99'},
   web1:{latam:'US$190',eu:'247 €',us:'US$323'},
   web2:{latam:'US$400',eu:'520 €',us:'US$680'},
-  bot:{latam:'US$150',eu:'195 €',us:'US$255'}
+  bot:{latam:'US$150',eu:'195 €',us:'US$255'},
+  ag1:{latam:'US$250',eu:'325 €',us:'US$425'},
+  ag2:{latam:'US$450',eu:'585 €',us:'US$765'},
+  ag3:{latam:'US$900',eu:'1.170 €',us:'US$1.530'}
  };
  var btns=[].slice.call(document.querySelectorAll('[data-region]'));
  if(!btns.length)return;
