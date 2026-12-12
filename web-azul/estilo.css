@@ -138,6 +138,7 @@ footer nav a{text-decoration:none}
  .float-wa{display:flex}
  .float-wa.show{transform:none}
  .hero{padding:16px 0 30px}
+ .split>*{flex-basis:auto}
  .hero .split{flex-direction:column-reverse;gap:22px}
  .hero .pic{aspect-ratio:16/11}
  .hero .back{display:none}
