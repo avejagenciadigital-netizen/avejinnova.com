@@ -53,6 +53,7 @@ figcaption{margin-top:10px;font-size:14px;color:var(--soft)}
 .list li::before{content:"";flex:0 0 22px;height:22px;border-radius:50%;background:var(--coral) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23101A3A' stroke-width='3'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/14px no-repeat;margin-top:2px}
 /* deliverables grid */
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:34px}
+.cards.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .card{border:1px solid var(--line);border-radius:22px;background:var(--ink2);overflow:hidden;display:flex;flex-direction:column}
 .card .pic{border:0;border-radius:0;box-shadow:none}
 .card div.t{padding:18px 20px 22px}
@@ -131,7 +132,8 @@ footer nav a{text-decoration:none}
 .reveal{transform:translateY(24px);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
 .reveal.in{transform:none}
 @media(max-width:900px){
- .cards,.steps,.steps.three,.plans,.plans.two{grid-template-columns:1fr}
+ .cards,.cards.two,.steps,.steps.three,.plans,.plans.two{grid-template-columns:1fr}
+ .stat{flex-direction:column;align-items:flex-start;gap:4px}
  .others{grid-template-columns:repeat(2,minmax(0,1fr))}
  .float-wa{display:flex}
  .hero{padding:34px 0 30px}
