@@ -1,5 +1,5 @@
 /* Estilo compartido de las páginas de servicio (web azul de prueba) */
-:root{--ink:#101A3A;--ink2:#18244D;--ink3:#22305F;--coral:#FF6B57;--coral2:#FF8A7A;--white:#FFFFFF;--soft:#C9CFE4;--line:rgba(255,255,255,.14)}
+:root{--ink:#101A3A;--ink2:#18244D;--ink3:#22305F;--coral:#C9702F;--coral2:#D98A52;--cream:#F1EDE6;--white:#FFFFFF;--soft:#C9CFE4;--line:rgba(255,255,255,.14)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--ink);color:var(--white);font-family:Inter,system-ui,sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
@@ -70,7 +70,7 @@ figcaption{margin-top:10px;font-size:14px;color:var(--soft)}
 .region{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:24px}
 .region span{color:var(--soft);font-size:14px;margin-right:4px}
 .region button{font:600 14px Inter,sans-serif;color:var(--white);background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer}
-.region button[aria-pressed="true"]{background:var(--white);color:var(--ink);border-color:var(--white)}
+.region button[aria-pressed="true"]{background:var(--cream);color:var(--ink);border-color:var(--cream)}
 .plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px;align-items:start}
 .plans.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .plan{border:1px solid var(--line);border-radius:22px;padding:24px;background:var(--ink2);display:flex;flex-direction:column;gap:12px}
@@ -89,13 +89,13 @@ figcaption{margin-top:10px;font-size:14px;color:var(--soft)}
 .custom{margin-top:14px;border:1px dashed var(--line);border-radius:18px;padding:16px 20px;color:var(--soft)}
 .stat{display:flex;gap:14px;align-items:center;border:1px solid var(--line);border-radius:18px;padding:16px 20px;margin:22px 0;background:var(--ink2)}
 .stat b{font:700 30px 'Space Grotesk',sans-serif;color:var(--coral);white-space:nowrap}
-.flag{display:inline-block;margin-top:12px;font-size:14px;font-weight:600;color:var(--ink);background:var(--white);border-radius:999px;padding:6px 14px}
+.flag{display:inline-block;margin-top:12px;font-size:14px;font-weight:600;color:var(--ink);background:var(--cream);border-radius:999px;padding:6px 14px}
 /* before / after */
 .ba{position:relative;border-radius:24px;overflow:hidden;border:1px solid var(--line);aspect-ratio:4/3;background:var(--ink2);touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ba .after{clip-path:inset(0 0 0 50%)}
 .ba .bar{position:absolute;top:0;bottom:0;left:50%;width:3px;background:var(--coral);transform:translateX(-50%);pointer-events:none}
-.ba .grip{position:absolute;top:50%;left:50%;width:48px;height:48px;border-radius:50%;background:var(--coral);transform:translate(-50%,-50%);display:grid;place-items:center;box-shadow:0 0 0 8px rgba(255,107,87,.25);pointer-events:none}
+.ba .grip{position:absolute;top:50%;left:50%;width:48px;height:48px;border-radius:50%;background:var(--coral);transform:translate(-50%,-50%);display:grid;place-items:center;box-shadow:0 0 0 8px rgba(201,112,47,.25);pointer-events:none}
 .ba .tg{position:absolute;top:14px;font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;background:rgba(16,26,58,.8)}
 .ba .t1{left:14px}.ba .t2{right:14px;background:var(--coral);color:var(--ink)}
 .ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
@@ -109,7 +109,7 @@ figcaption{margin-top:10px;font-size:14px;color:var(--soft)}
 .faq p{margin:0 0 18px;color:var(--soft)}
 /* buttons */
 .btn{display:inline-flex;align-items:center;gap:10px;background:var(--coral);color:var(--ink);text-decoration:none;font-weight:700;padding:15px 24px;border-radius:999px;transition:transform .2s,box-shadow .2s}
-.btn:hover{transform:translateY(-2px);box-shadow:0 12px 34px rgba(255,107,87,.35)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 34px rgba(201,112,47,.35)}
 .btn-line{display:inline-flex;align-items:center;gap:10px;border:2px solid var(--white);color:var(--white);text-decoration:none;font-weight:700;padding:13px 22px;border-radius:999px}
 .btn-line:hover{background:var(--white);color:var(--ink)}
 .ghost{color:var(--white);text-decoration:none;font-weight:600;border-bottom:2px solid var(--coral);padding:4px 0}
