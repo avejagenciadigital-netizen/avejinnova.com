@@ -1,8 +1,15 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<!-- Medición AVEJ: GA4 + Meta Pixel -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NC3F1Z1X26"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NC3F1Z1X26');
+var AVEJ_PIXEL='';
+if(AVEJ_PIXEL){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',AVEJ_PIXEL);fbq('track','PageView');}
+function avejTrack(name,params,fbStd){try{gtag('event',name,params||{});}catch(e){} try{if(window.fbq){fbStd?fbq('track',fbStd,params||{}):fbq('trackCustom',name,params||{});}}catch(e){}}
+</script>
 <meta charset="UTF-8">
-<meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Empresas y cadenas · AVEJ Innova</title>
 <meta name="description" content="Diseño de todas tus sedes con un mismo estilo, y redes y web de la marca con un solo equipo.">
@@ -16,7 +23,7 @@
 <body>
 <header class="top">
  <div class="wrap">
-  <a class="brand" href="../"><img src="../img/abeja.png" alt="">AVEJ Innova</a>
+  <a class="brand" href="/"><img src="../img/abeja.png" alt="">AVEJ Innova</a>
   <nav class="nav" aria-label="Servicios"><a href="../locales/">Locales</a><a href="../redes/">Redes Al Día</a><a href="../web-ia/">Web e IA</a><a href="../fidelizacion/">Fidelización</a><a href="../empresas/" aria-current="page">Empresas</a><a href="../google-anuncios/">Google y anuncios</a></nav>
   <a class="btn-diag" data-wa="Hola, quiero mi diagnóstico gratis" href="https://wa.me/573138287521">Diagnóstico gratis</a>
  </div>
@@ -24,7 +31,7 @@
 </header>
 <main>
 <section class="hero"><div class="wrap split">
- <div class="reveal"><a class="back" href="../">← Inicio</a><br><span class="chip">05 Empresas</span>
+ <div class="reveal"><a class="back" href="/">← Inicio</a><br><span class="chip">05 Empresas</span>
   <h1>Para cadenas y <u>empresas</u></h1><p class="lead">Si tienes varias sedes, diseñamos todas con un mismo estilo y llevamos las redes y la web de la marca con un solo equipo.</p><div class="ctas"><a class="btn" data-wa="Hola, quiero agendar una reunión para mi empresa" href="https://wa.me/573138287521">Agendar reunión →</a></div></div>
  <div class="reveal pic"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3LptSsPmgb9TbnaJKuTyMUQjei5/hf_20261212_004733_6ca5b9a0-f1a7-4112-b398-1b8fda1807b3_min.webp" alt="Dos sedes iguales de una misma cadena de cafés" fetchpriority="high"></div>
 </div></section>
@@ -46,7 +53,7 @@
 </main>
 <footer>
  <div class="wrap">
-  <a class="brand" href="../"><img src="../img/abeja.png" alt="">AVEJ Innova</a>
+  <a class="brand" href="/"><img src="../img/abeja.png" alt="">AVEJ Innova</a>
   <div>Agencia 360 para negocios en Latinoamérica y el mundo</div>
   <nav aria-label="Pie"><a href="../locales/">Locales</a><a href="../redes/">Redes Al Día</a><a href="../web-ia/">Web e IA</a><a href="../fidelizacion/">Fidelización</a><a href="../empresas/">Empresas</a><a href="../google-anuncios/">Google y anuncios</a><a href="https://www.instagram.com/avej.innova">Instagram</a></nav>
   <div>¿Quieres diseñar tu casa o apartamento? <a href="../locales/#hogar">Mira el Kit Hogar</a></div>
