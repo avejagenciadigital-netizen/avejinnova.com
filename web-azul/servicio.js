@@ -25,7 +25,17 @@
   google:{latam:'US$100',eu:'130 €',us:'US$170'},
   ads:{latam:'US$120',eu:'156 €',us:'US$204'}
  };
+ // enlaces de pago de Hotmart, copiados de la portada actual (CONFIG.pagos)
+ var PAGOS={
+  ie:{latam:'https://pay.hotmart.com/T108238666H?off=9upsyvk0',eu:'https://pay.hotmart.com/T108238666H?off=dd7fpvhu',us:'https://pay.hotmart.com/T108238666H?off=vu4e42yb'},
+  pro:{latam:'https://pay.hotmart.com/W108239070B?off=klj05l7j',eu:'https://pay.hotmart.com/W108239070B?off=z4fsgw5r',us:'https://pay.hotmart.com/W108239070B?off=2tyk0m3e'},
+  premium:{latam:'https://pay.hotmart.com/A108239366T?off=sphb5em6',eu:'https://pay.hotmart.com/A108239366T?off=18wqag66',us:'https://pay.hotmart.com/A108239366T?off=5fazkmzw'},
+  hogar:{latam:'https://pay.hotmart.com/R108239496M?off=94ohle52',eu:'https://pay.hotmart.com/R108239496M?off=tvatp1ur',us:'https://pay.hotmart.com/R108239496M?off=twqf4i7e'},
+  guia:'https://pay.hotmart.com/P108056690W?off=z6t186dy'
+ };
+ function pagar(r){document.querySelectorAll('[data-pay]').forEach(function(el){var p=PAGOS[el.getAttribute('data-pay')];if(!p)return;var u=typeof p==='string'?p:p[r];if(u)el.href=u})}
  var btns=[].slice.call(document.querySelectorAll('[data-region]'));
+ pagar('latam');
  if(!btns.length)return;
  function guess(){try{var s=localStorage.getItem('avej-region');if(s)return s}catch(e){}
   var tz=(Intl.DateTimeFormat().resolvedOptions().timeZone||'');
@@ -34,6 +44,7 @@
   return 'latam'}
  function set(r){btns.forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-region')===r))});
   document.querySelectorAll('[data-price]').forEach(function(el){var p=PRECIOS[el.getAttribute('data-price')];if(p)el.textContent=p[r]});
+  pagar(r);
   try{localStorage.setItem('avej-region',r)}catch(e){}}
  btns.forEach(function(b){b.addEventListener('click',function(){set(b.getAttribute('data-region'))})});
  set(guess());
