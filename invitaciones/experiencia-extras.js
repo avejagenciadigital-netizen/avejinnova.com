@@ -59,7 +59,7 @@
   let chosen=false,opening=false;
   const video=isWedding?document.querySelector('#demo-video video'):document.querySelector('#event-video');
   const reflect=()=>{label.textContent=chosen?T.pause:T.listen;ctl.setAttribute('aria-pressed',String(chosen));ctl.title=T.sample};
-  const resume=()=>{if(chosen&&(!video||video.paused||video.ended))audio.play().catch(()=>{chosen=false;reflect()});};reflect();
+  const resume=()=>{if(chosen&&(!video||(!video.dataset.awaitingReveal&&(video.paused||video.ended))))audio.play().catch(()=>{chosen=false;reflect()});};reflect();
   ctl.addEventListener('click',()=>{chosen=!chosen;chosen?resume():audio.pause();reflect()});
   const activate=()=>{if(opening)return;opening=true;chosen=true;ctl.hidden=false;reflect();resume()};
   (isWedding?['#open','#skip']:['#sello','#omitir']).forEach(sel=>document.querySelector(sel)?.addEventListener('click',activate));
