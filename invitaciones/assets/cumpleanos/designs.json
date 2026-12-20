@@ -1,0 +1,32 @@
+[
+  {
+    "id": "mesa-dorada",
+    "nombre": "Mesa dorada",
+    "descripcion": "Una invitación íntima, con ilustración de sobremesa, papel marfil y acentos de latón.",
+    "filename": "mesa-dorada.webp"
+  },
+  {
+    "id": "club-cobalto",
+    "nombre": "Club cobalto",
+    "descripcion": "Estética de club moderno: vinilo, azul eléctrico y tipografía de cartel para una noche de baile.",
+    "filename": "club-cobalto.webp"
+  },
+  {
+    "id": "sol-de-verano",
+    "nombre": "Sol de verano",
+    "descripcion": "Aperitivo de tarde en naranja y lavanda, sol ondulado y gráfica mediterránea.",
+    "filename": "sol-de-verano.webp"
+  },
+  {
+    "id": "jardin-de-noche",
+    "nombre": "Jardín de noche",
+    "descripcion": "Botánica ilustrada en verde profundo y lila, para una celebración al aire libre.",
+    "filename": "jardin-de-noche.webp"
+  },
+  {
+    "id": "buenas-noticias",
+    "nombre": "Buenas noticias",
+    "descripcion": "Una portada de periódico alegre, con sello tipográfico y una paleta atrevida de mandarina y azul.",
+    "filename": "buenas-noticias.webp"
+  }
+]
