@@ -29,11 +29,11 @@
  const institutional=()=>['Graduación','Eventos institucionales'].includes(form.elements.event.value);
  const tiers=['Esencial','Personalizada','Ultra Cinematográfica'];
  const markets={
-  latam:{currency:'USD',prices:[19.99,29.99,34.99,44.99,49.99,44.99,69.99],offers:['vm0ef0qp','3qpg5gix']},
-  mx:{currency:'MXN',prices:[499,749,899,1199,1299,1099,1799],offers:['yr6ic9js','z49yyqqd']},
-  us:{currency:'USD',prices:[49,79,89,119,149,129,199],offers:['acrffv3r','v9obt3a9']},
-  ca:{currency:'CAD',prices:[69,109,119,159,199,179,269],offers:['xwm58gea','hagz2c06']},
-  eu:{currency:'EUR',prices:[49,79,89,119,149,129,199],offers:['1uclisvs','zjnkx0w7']}
+  latam:{currency:'USD',prices:[19.99,29.99,34.99,44.99,49.99,44.99,69.99],offers:['vm0ef0qp','3qpg5gix','wfe8w063','26w4wusk','ls018c5f','l6v3v4ri','e0kv909c']},
+  mx:{currency:'MXN',prices:[499,749,899,1199,1299,1099,1799],offers:['yr6ic9js','z49yyqqd','opfrm76v','28iqywb7','8p9nwcta','yt7homzf','g2drpii9']},
+  us:{currency:'USD',prices:[49,79,89,119,149,129,199],offers:['acrffv3r','v9obt3a9','foklht7x','p95fxj65','v1xr8jb7','mq5hng5o','4sxdwxl8']},
+  ca:{currency:'CAD',prices:[69,109,119,159,199,179,269],offers:['xwm58gea','hagz2c06','zojg0z4i','ahdg8woa','oe80sv2u','wupj13t7','t5d9k9qx']},
+  eu:{currency:'EUR',prices:[49,79,89,119,149,129,199],offers:['1uclisvs','zjnkx0w7','4jd7dwps','cjf6x9oc','0857cck5','ffklh63b','yps72yyr']}
  };
  const buyText={
  es:{market:'¿Dónde se celebra el evento?',names:['Latinoamérica (excepto México)','México','Estados Unidos','Canadá','Eurozona'],pay:'Pagar con Hotmart',after:'Pago único. Tras el pago aprobado, recibirás las instrucciones para enviarnos los datos de tu invitación. Hotmart confirma los impuestos aplicables antes de pagar.',pending:'El pago directo para esta selección aún no está habilitado. Solicita el enlace correcto por WhatsApp.',marketOther:'Otro país (cotización)',select:'Selecciona el mercado',region:'Mercado'},
@@ -46,7 +46,7 @@
  function updateMarket(){marketLabel.textContent=BT().market;[BT().select,...BT().names,BT().marketOther].forEach((n,i)=>region.options[i].textContent=n)}
  const market=()=>markets[region.value];const currency=()=>institutional()?'USD':market()?.currency||'USD';
  const offerIndex=()=>{const ev=form.elements.event.value,t=form.elements.package.value;if(t==='Esencial')return ['Boda','Quince años'].includes(ev)?1:0;if(t==='Personalizada')return ev==='Boda'?3:2;if(t==='Ultra Cinematográfica')return ev==='Boda'?6:ev==='Cumpleaños infantil'?5:4;return -1};
- const checkout=()=>{if(institutional()||addonCheck.checked||!market())return null;const code=market().offers[offerIndex()];return code?'https://pay.hotmart.com/G109085795C?off='+code:null};
+ const checkout=()=>{if(institutional()||addonCheck.checked||!market())return null;const i=offerIndex(),code=market().offers[i],product=i<2?'G109085795C':i<4?'O109130842C':'C109138105A';return i>=0&&code?'https://pay.hotmart.com/'+product+'?off='+code:null};
  const basePrice=()=>{if(institutional()){if(region.value!=='latam'&&region.value!=='mx')return null;const n=Number(count.value);return Number.isInteger(n)&&n>=50&&n<=500?(n<=250?100:120):null}return market()?.prices[offerIndex()]??null};
  const price=()=>{const base=basePrice();return base===null?null:base+(currency()==='USD'&&addonCheck.checked?ADDON_PRICE:0)};
  const format=(v,c=currency())=>new Intl.NumberFormat(document.documentElement.lang||'es',{style:'currency',currency:c,currencyDisplay:'code'}).format(v);
