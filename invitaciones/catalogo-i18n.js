@@ -87,7 +87,7 @@
     ['Recibe tu invitación revisada en un enlace único.','Receive your finished invitation as a single link.','Recevez votre invitation finalisée dans un lien unique.'],
     ['Cuéntanos tu idea','Tell us your idea','Parlez-nous de votre idée'],
     ['Vamos a crear algo especial.','Let’s create something special.','Créons ensemble quelque chose d’unique.'],
-    ['Selecciona tu celebración, modelo y experiencia. Revisa el precio y envía tu selección a nuestro equipo por WhatsApp. No se cobra automáticamente.','Choose your celebration, design and experience. Review the price and send your selection to our team via WhatsApp. No automatic charges.','Choisissez votre célébration, modèle et formule. Vérifiez le prix et envoyez votre choix à notre équipe sur WhatsApp. Aucun paiement automatique.'],
+    ['Selecciona el país de tu celebración, el modelo y la experiencia. Revisa el precio y paga con Hotmart si está disponible, o solicita tu enlace por WhatsApp.','Select your event market, design and experience. Review the price and pay with Hotmart when available, or request your link via WhatsApp.','Choisissez le pays de votre événement, le modèle et la formule. Consultez le prix et payez via Hotmart si disponible, ou demandez votre lien sur WhatsApp.'],
     ['Tipo de evento','Event type','Type d’événement'],
     ['Modelo','Design','Modèle'],
     ['Experiencia','Experience','Formule'],
