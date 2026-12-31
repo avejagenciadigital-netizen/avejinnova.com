@@ -831,6 +831,7 @@ function setRegion(r){
   refreshLocal();
   setPay('cf-pay', 'hogar');
 }
+CONFIG.precioTour = {latam:'$19.99', eu:'25,99 €', us:'$33.99'}[detectRegion()];
 document.querySelectorAll('.price-tour').forEach(function(el){ el.textContent = CONFIG.precioTour; });
 document.querySelectorAll('.price-guia').forEach(function(el){ el.textContent = CONFIG.precioGuia; });
 
