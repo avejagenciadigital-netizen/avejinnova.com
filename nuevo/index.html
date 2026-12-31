@@ -269,7 +269,6 @@ main section[id]{scroll-margin-top:var(--hdr,112px);}
     <a href="#casas">Casas</a>
     <a href="#grandes">Proyectos grandes</a>
     <a href="#tour">Tour virtual</a>
-    <a href="#guia">Guía</a>
     <a href="#empresas">Empresas</a>
     <a href="#como">Cómo funciona</a>
     <a href="#faq">Preguntas</a>
@@ -295,7 +294,6 @@ main section[id]{scroll-margin-top:var(--hdr,112px);}
     <a class="tile" href="#casas"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg><b>Mi casa</b><span>Kit Hogar · <span data-price="hogar"></span></span></a>
     <a class="tile" href="#grandes"><svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V8l6-3v16"/><path d="M11 21V3l8 4v14"/><path d="M14 9h2M14 13h2M14 17h2M7.5 11h1M7.5 15h1"/></svg><b>Proyecto grande</b><span>Cotización a medida</span></a>
     <a class="tile" href="#tour"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><b>Tour virtual</b><span>Recorrido · <span class="price-tour"></span></span></a>
-    <a class="tile" href="#guia"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/><path d="M8 7h7"/></svg><b>Guía digital</b><span>Hazlo tú · <span class="price-guia"></span></span></a>
     <a class="tile" href="#empresas"><svg viewBox="0 0 24 24"><path d="M6 21V4h2v17"/><path d="M4 21h8"/><path d="M8 4h12l-4 4"/><path d="M18 4v6"/><rect x="16" y="10" width="4" height="3"/></svg><b>Empresas</b><span>Constructoras e inmobiliarias</span></a>
   </div>
   </div>
@@ -660,28 +658,6 @@ main section[id]{scroll-margin-top:var(--hdr,112px);}
   </div>
 </section>
 
-<section class="section alt" id="guia">
-  <p class="kicker">Guía digital · AVEJ Innova</p>
-  <h2>Locales pequeños que venden más</h2>
-  <p class="lead">¿Todavía no vas a remodelar? Empieza con la guía y aplica tú mismo las ideas que usamos en cada propuesta.</p>
-  <div class="guide">
-    <div class="guide-cover" aria-hidden="true">
-      <small>AVEJ Innova</small>
-      <strong>Locales pequeños que venden más</strong>
-      <em>Guía digital</em>
-    </div>
-    <ul>
-      <li>Para dueños de barberías, cafeterías, tiendas y locales de pocos metros</li>
-      <li>Cómo hacer que tu producto se vea desde la calle</li>
-      <li>Cómo ganar puestos y orden sin mudarte</li>
-      <li>Ideas que puedes aplicar por etapas y con poco presupuesto</li>
-      <li>Descarga inmediata: la lees en el celular o la computadora</li>
-    </ul>
-  </div>
-  <a class="btn btn-primary btn-block" id="guia-pay" href="#" target="_blank" rel="noopener">Comprar la guía</a>
-  <p class="pay-note">Pago seguro con Hotmart. Recibes el acceso en tu correo apenas pagas.</p>
-</section>
-
 <section class="section" id="empresas">
   <p class="kicker">Para empresas</p>
   <h2>Constructoras, inmobiliarias y marcas del sector</h2>
@@ -801,8 +777,6 @@ var CONFIG = {
     hogar:   {latam:'https://pay.hotmart.com/R108239496M?off=94ohle52', eu:'https://pay.hotmart.com/R108239496M?off=tvatp1ur', us:'https://pay.hotmart.com/R108239496M?off=twqf4i7e'}
   },
   precioTour: '$19.99',      // precio del Tour virtual (servicio adicional)
-  precioGuia: '$9.99',       // precio de la guía "Locales pequeños que venden más"
-  pagoGuia: 'https://pay.hotmart.com/P108056690W?off=z6t186dy', // Hotmart — guía
   pagoTour: ''               // pega aquí el enlace de Hotmart del Tour virtual. Vacío = se pide por WhatsApp
 };
 var PLANES = {
@@ -833,7 +807,6 @@ function setRegion(r){
 }
 CONFIG.precioTour = {latam:'$19.99', eu:'25,99 €', us:'$33.99'}[detectRegion()];
 document.querySelectorAll('.price-tour').forEach(function(el){ el.textContent = CONFIG.precioTour; });
-document.querySelectorAll('.price-guia').forEach(function(el){ el.textContent = CONFIG.precioGuia; });
 
 /* menú rápido: altura del encabezado, sección activa */
 (function(){
@@ -909,12 +882,6 @@ document.getElementById('lf-change').addEventListener('click', function(){
   document.getElementById('planes').scrollIntoView({behavior:'smooth', block:'start'});
 });
 
-/* guía */
-(function(){
-  var a = document.getElementById('guia-pay');
-  if(CONFIG.pagoGuia){ a.href = CONFIG.pagoGuia; a.textContent = 'Comprar la guía — ' + CONFIG.precioGuia; }
-  else { a.href = waLink('Hola, quiero la guía "Locales pequeños que venden más" (' + CONFIG.precioGuia + ')'); a.textContent = 'Pedir la guía por WhatsApp'; }
-})();
 
 /* tour virtual: pago */
 (function(){
