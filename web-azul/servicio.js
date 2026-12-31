@@ -34,18 +34,12 @@
   guia:'https://pay.hotmart.com/P108056690W?off=z6t186dy'
  };
  function pagar(r){document.querySelectorAll('[data-pay]').forEach(function(el){var p=PAGOS[el.getAttribute('data-pay')];if(!p)return;var u=typeof p==='string'?p:p[r];if(u)el.href=u})}
- var btns=[].slice.call(document.querySelectorAll('[data-region]'));
- pagar('latam');
- if(!btns.length)return;
- function guess(){try{var s=localStorage.getItem('avej-region');if(s)return s}catch(e){}
-  var tz=(Intl.DateTimeFormat().resolvedOptions().timeZone||'');
-  if(/^Europe\//.test(tz))return 'eu';
-  if(/^America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Anchorage|Detroit|Toronto|Vancouver|Edmonton|Winnipeg|Halifax|Regina|St_Johns|Indiana|Kentucky|Boise)/.test(tz))return 'us';
+ // region segun el pais del visitante (zona horaria); no se puede cambiar desde la pagina
+ function region(){var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+  if(/^Europe\/|^Atlantic\/(Canary|Madeira|Azores|Reykjavik|Faroe)|^Arctic\//.test(tz))return 'eu';
+  if(/^(US|Canada)\/|^America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Anchorage|Detroit|Boise|Juneau|Sitka|Nome|Menominee|Indiana|Kentucky|North_Dakota|Toronto|Vancouver|Edmonton|Winnipeg|Halifax|St_Johns|Regina|Montreal|Moncton|Whitehorse|Yellowknife|Iqaluit)|^Pacific\/Honolulu/.test(tz))return 'us';
   return 'latam'}
- function set(r){btns.forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-region')===r))});
-  document.querySelectorAll('[data-price]').forEach(function(el){var p=PRECIOS[el.getAttribute('data-price')];if(p)el.textContent=p[r]});
-  pagar(r);
-  try{localStorage.setItem('avej-region',r)}catch(e){}}
- btns.forEach(function(b){b.addEventListener('click',function(){set(b.getAttribute('data-region'))})});
- set(guess());
+ var R=region();
+ document.querySelectorAll('[data-price]').forEach(function(el){var p=PRECIOS[el.getAttribute('data-price')];if(p)el.textContent=p[R]});
+ pagar(R);
 })();

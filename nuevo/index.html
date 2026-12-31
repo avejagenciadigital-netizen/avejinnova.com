@@ -235,11 +235,6 @@ main section[id]{scroll-margin-top:var(--hdr,112px);}
 .checks li:before{content:"✓"; color:var(--copper); font-weight:700;}
 
 /* región y planes */
-.region{display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:0 0 16px;}
-.region-label{font-size:12.5px; color:var(--ink-muted); margin-right:2px;}
-.region button{font-family:inherit; font-size:13px; font-weight:600; padding:7px 12px; border-radius:999px; border:1px solid var(--line); background:transparent; color:var(--ink-muted); cursor:pointer;}
-.region button[aria-pressed="true"]{background:var(--copper); border-color:var(--copper); color:#17181A;}
-.region button:focus-visible{outline:2px solid var(--copper); outline-offset:2px;}
 .plan .price{font-family:'Bebas Neue',sans-serif; font-size:40px; line-height:1; color:var(--ink); margin:0 0 12px;}
 .plan .price small{font-family:'Work Sans',sans-serif; font-size:13px; color:var(--ink-muted); margin-left:6px; letter-spacing:0;}
 .plan .btn{margin-top:14px;}
@@ -254,16 +249,6 @@ main section[id]{scroll-margin-top:var(--hdr,112px);}
 .hero p.panel-title{margin:20px 0 10px;}
 @media (min-width:560px){ .hero h1{font-size:64px;} }
 
-.nav-flag{background:transparent; border:1px solid var(--line); border-radius:999px; font-size:18px; line-height:1; padding:6px 9px; margin-right:8px; cursor:pointer;}
-.geo{position:fixed; inset:0; z-index:100; background:rgba(10,10,11,.78); display:flex; align-items:center; justify-content:center; padding:16px;}
-.geo[hidden]{display:none;}
-.geo-box{background:var(--surface); border:1px solid var(--line); border-radius:6px; padding:22px 18px; width:100%; max-width:440px; max-height:90vh; overflow:auto;}
-.geo-title{font-family:'Bebas Neue',sans-serif; font-size:30px; line-height:1; margin:0 0 6px;}
-.geo-sub{color:var(--ink-muted); font-size:14px; margin:0 0 14px;}
-.geo-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:8px;}
-.geo-grid button{font-family:inherit; background:transparent; border:1px solid var(--line); border-radius:6px; color:var(--ink); padding:10px 4px 8px; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:4px; font-size:12px;}
-.geo-grid button span{font-size:26px; line-height:1;}
-.geo-grid button[aria-pressed="true"]{border-color:var(--copper); background:rgba(201,112,47,.15);}
 .hl-form{background:#fff; border-radius:6px; padding:6px; min-height:1350px; margin-top:18px;}
 .buy-note{font-size:13px; color:var(--ink-muted); text-align:center; margin:6px 0 0;}
 </style>
@@ -276,7 +261,6 @@ main section[id]{scroll-margin-top:var(--hdr,112px);}
       <img class="nav-logo" src="img/img-01.webp" alt="AVEJ">
       <div class="wordmark">AVEJ <span>INNOVA</span></div>
     </a>
-    <button type="button" class="nav-flag" id="flag-btn" aria-label="Cambiar país"><span id="flag-now">🌎</span></button>
     <a class="nav-cta" data-wa="Hola, vengo de Instagram y quiero una propuesta para mi local" href="#">Escribir</a>
   </div>
   <nav class="quicknav" id="quicknav" aria-label="Secciones">
@@ -314,7 +298,6 @@ main section[id]{scroll-margin-top:var(--hdr,112px);}
     <a class="tile" href="#guia"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/><path d="M8 7h7"/></svg><b>Guía digital</b><span>Hazlo tú · <span class="price-guia"></span></span></a>
     <a class="tile" href="#empresas"><svg viewBox="0 0 24 24"><path d="M6 21V4h2v17"/><path d="M4 21h8"/><path d="M8 4h12l-4 4"/><path d="M18 4v6"/><rect x="16" y="10" width="4" height="3"/></svg><b>Empresas</b><span>Constructoras e inmobiliarias</span></a>
   </div>
-  <div class="region" style="margin:16px 0 0;" role="group" aria-label="Precios para tu región"><span class="region-label">Precios para</span><button type="button" data-region="latam">🌎 Latinoamérica</button><button type="button" data-region="eu">🇪🇸 España y Europa</button><button type="button" data-region="us">🇺🇸 EE. UU. y Canadá</button></div>
   </div>
 </section>
 
@@ -372,7 +355,6 @@ main section[id]{scroll-margin-top:var(--hdr,112px);}
   </ul>
 
   <h3 class="sub" id="planes">Elige tu plan</h3>
-  <div class="region" role="group" aria-label="Precios para tu región"><span class="region-label">Precios para</span><button type="button" data-region="latam">🌎 Latinoamérica</button><button type="button" data-region="eu">🇪🇸 España y Europa</button><button type="button" data-region="us">🇺🇸 EE. UU. y Canadá</button></div>
 
   <div class="plan" data-plan="ie">
     <p class="tag">Para empezar</p>
@@ -530,7 +512,6 @@ main section[id]{scroll-margin-top:var(--hdr,112px);}
     </div>
   </div>
 
-  <div class="region" role="group" aria-label="Precios para tu región"><span class="region-label">Precios para</span><button type="button" data-region="latam">🌎 Latinoamérica</button><button type="button" data-region="eu">🇪🇸 España y Europa</button><button type="button" data-region="us">🇺🇸 EE. UU. y Canadá</button></div>
   <div class="plan featured">
     <p class="tag">Kit Hogar</p>
     <h3>3 propuestas para tu casa</h3>
@@ -782,14 +763,7 @@ main section[id]{scroll-margin-top:var(--hdr,112px);}
 
 </main>
 
-<div class="geo" id="geo" hidden role="dialog" aria-modal="true" aria-labelledby="geo-title">
-  <div class="geo-box">
-    <p class="geo-title" id="geo-title">¿Desde dónde nos visitas?</p>
-    <p class="geo-sub">Te mostramos los precios de tu país.</p>
-    <div class="geo-grid" id="geo-grid"></div>
-    <button type="button" class="btn btn-primary btn-block" id="geo-ok">Continuar</button>
-  </div>
-</div>
+
 
 
 <footer>
@@ -842,29 +816,21 @@ var REGIONES = {latam:'Latinoamérica', eu:'España y Europa', us:'EE. UU. y Can
 
 function waLink(text){ return 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(text); }
 
-/* región: ?r=latam|eu|us, luego lo guardado, luego la zona horaria */
+/* región según el país del visitante (zona horaria); no se puede cambiar desde la página */
 var STATE = {region:'latam', plan:'pro'};
 function detectRegion(){
-  var q = new URLSearchParams(location.search).get('r');
-  if(q && REGIONES[q]) return q;
-  try{ var s = localStorage.getItem('avej-region'); if(s && REGIONES[s]) return s; }catch(e){}
-  var tz = ''; try{ tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; }catch(e){}
-  if(/^Europe\//.test(tz) || tz === 'Atlantic/Canary' || tz === 'Atlantic/Madeira') return 'eu';
-  if(/^America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Anchorage|Detroit|Boise|Juneau|Indiana|Kentucky|North_Dakota|Toronto|Vancouver|Edmonton|Winnipeg|Halifax|St_Johns|Regina|Montreal|Moncton|Whitehorse)/.test(tz) || tz === 'Pacific/Honolulu') return 'us';
+  var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+  if(/^Europe\/|^Atlantic\/(Canary|Madeira|Azores|Reykjavik|Faroe)|^Arctic\//.test(tz))return 'eu';
+  if(/^(US|Canada)\/|^America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Anchorage|Detroit|Boise|Juneau|Sitka|Nome|Menominee|Indiana|Kentucky|North_Dakota|Toronto|Vancouver|Edmonton|Winnipeg|Halifax|St_Johns|Regina|Montreal|Moncton|Whitehorse|Yellowknife|Iqaluit)|^Pacific\/Honolulu/.test(tz))return 'us';
   return 'latam';
 }
 function precio(plan){ return CONFIG.precios[plan][STATE.region]; }
 function setRegion(r){
   STATE.region = r;
-  try{ localStorage.setItem('avej-region', r); }catch(e){}
   document.querySelectorAll('[data-price]').forEach(function(el){ el.textContent = precio(el.getAttribute('data-price')); });
-  document.querySelectorAll('[data-region]').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-region') === r ? 'true' : 'false'); });
   refreshLocal();
   setPay('cf-pay', 'hogar');
 }
-document.querySelectorAll('[data-region]').forEach(function(b){
-  b.addEventListener('click', function(){ setRegion(b.getAttribute('data-region')); });
-});
 document.querySelectorAll('.price-tour').forEach(function(el){ el.textContent = CONFIG.precioTour; });
 document.querySelectorAll('.price-guia').forEach(function(el){ el.textContent = CONFIG.precioGuia; });
 
@@ -1001,7 +967,7 @@ function requireStyles(prefix){
 styleRefresh = setupStyles('lf', function(){ return PLANES[STATE.plan].estilos; });
 setupStyles('cf', function(){ return 3; });
 
-/* arranque: región y plan desde el enlace (?r=eu&plan=pro#locales) */
+/* arranque: región del visitante y plan desde el enlace (?plan=pro#locales) */
 (function(){
   setRegion(detectRegion());
   var p = new URLSearchParams(location.search).get('plan');
@@ -1093,50 +1059,6 @@ document.getElementById('redForm').addEventListener('submit', function(e){
 </script>
 
 <script>
-/* ===== Selector de país: define zona de precio e idioma ===== */
-var PAISES = [
-  ['CO','🇨🇴','Colombia','latam','es'],['MX','🇲🇽','México','latam','es'],['VE','🇻🇪','Venezuela','latam','es'],
-  ['PE','🇵🇪','Perú','latam','es'],['CL','🇨🇱','Chile','latam','es'],['AR','🇦🇷','Argentina','latam','es'],
-  ['EC','🇪🇨','Ecuador','latam','es'],['DO','🇩🇴','Rep. Dominicana','latam','es'],['PA','🇵🇦','Panamá','latam','es'],
-  ['CR','🇨🇷','Costa Rica','latam','es'],['GT','🇬🇹','Guatemala','latam','es'],['BR','🇧🇷','Brasil','latam','pt'],
-  ['US','🇺🇸','Estados Unidos','us','en'],['CA','🇨🇦','Canadá','us','en'],['ES','🇪🇸','España','eu','es'],
-  ['FR','🇫🇷','Francia','eu','fr'],['PT','🇵🇹','Portugal','eu','pt'],['EU','🇪🇺','Otro de Europa','eu','en'],
-  ['LA','🌎','Otro de Latinoamérica','latam','es'],['OT','🌐','Otro país','us','en']
-];
-var IDIOMAS_LISTOS = ['es']; /* se agregan 'en','fr','pt' cuando estén sus versiones */
-function paisPorZonaHoraria(){
-  var tz=''; try{ tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''; }catch(e){}
-  var m={'America/Bogota':'CO','America/Mexico_City':'MX','America/Caracas':'VE','America/Lima':'PE','America/Santiago':'CL',
-    'America/Argentina/Buenos_Aires':'AR','America/Guayaquil':'EC','America/Santo_Domingo':'DO','America/Panama':'PA',
-    'America/Costa_Rica':'CR','America/Guatemala':'GT','America/Sao_Paulo':'BR','Europe/Madrid':'ES','Atlantic/Canary':'ES',
-    'Europe/Paris':'FR','Europe/Lisbon':'PT','America/Toronto':'CA','America/Vancouver':'CA'};
-  if(m[tz]) return m[tz];
-  var r=detectRegion(); return r==='eu'?'EU':(r==='us'?'US':'LA');
-}
-function aplicarPais(code){
-  var p=PAISES.filter(function(x){return x[0]===code;})[0]; if(!p) return;
-  try{ localStorage.setItem('avej-pais', code); }catch(e){}
-  document.getElementById('flag-now').textContent=p[1];
-  setRegion(p[3]);
-}
-(function(){
-  var geo=document.getElementById('geo'), grid=document.getElementById('geo-grid'), sel=null;
-  var guardado=null; try{ guardado=localStorage.getItem('avej-pais'); }catch(e){}
-  var q=new URLSearchParams(location.search).get('r');
-  PAISES.forEach(function(p){
-    var b=document.createElement('button'); b.type='button'; b.setAttribute('data-c',p[0]);
-    b.innerHTML='<span>'+p[1]+'</span>'+p[2];
-    b.addEventListener('click',function(){ sel=p[0]; grid.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed', x===b?'true':'false');}); });
-    grid.appendChild(b);
-  });
-  function abrir(){ sel=guardado||paisPorZonaHoraria(); var b=grid.querySelector('[data-c="'+sel+'"]'); if(b) b.click(); geo.hidden=false; }
-  document.getElementById('geo-ok').addEventListener('click',function(){ if(sel){ aplicarPais(sel); guardado=sel; } geo.hidden=true; });
-  document.getElementById('flag-btn').addEventListener('click',abrir);
-  if(guardado){ aplicarPais(guardado); }
-  else if(q){ /* enlace con zona fija (?r=): no preguntamos */ }
-  else { setTimeout(abrir, 600); }
-})();
-
 /* ===== Pagar primero: cada plan va directo al checkout de Hotmart de la zona ===== */
 document.querySelectorAll('[data-buy]').forEach(function(b){
   b.addEventListener('click',function(){

@@ -393,7 +393,6 @@ figure.plan figcaption{display:flex;justify-content:space-between;gap:12px;flex-
 const PHONE = "573138287521";
 const LANGS = ["es","en","fr","pt"];
 const LOC = {es:"es-CO", en:"en-US", fr:"fr-FR", pt:"pt-BR"};
-const REGION_BY_LANG = {es:"latam", en:"us", fr:"eu", pt:"latam"};
 const REGIONS = {
   latam:{eur:false, ticket:25, hour:5},
   eu:{eur:true, ticket:40, hour:12},
@@ -600,14 +599,13 @@ function store(k, v){ try { if (v === undefined) return localStorage.getItem(k);
 // País elegido en "¿Desde dónde nos visitas?" de avejinnova.com (clave avej-pais) y región de precios (avej-region)
 const PAIS = String(store("avej-pais") || "").toUpperCase();
 const LATAM = ["CO","MX","VE","PE","CL","AR","EC","DO","PA","CR","GT","BO","UY","PY","HN","SV","NI","PR","CU","BR","LA","LATAM"];
-const EUROPA = ["ES","FR","PT","EU","IT","DE","BE","CH","NL","GB","UK","IE","AT","LU"];
 const LANG_BY_PAIS = {BR:"pt", PT:"pt", FR:"fr", BE:"fr", CH:"fr", LU:"fr", US:"en", CA:"en", GB:"en", UK:"en", IE:"en", ES:"es"};
-const regionFromSite = (() => {
-  const r = store("avej-region"); if (r && REGIONS[r]) return r;
-  if (LATAM.includes(PAIS)) return "latam";
-  if (EUROPA.includes(PAIS)) return "eu";
-  if (PAIS === "US" || PAIS === "CA") return "us";
-  return null;
+// Región según el país del visitante (zona horaria); el idioma no la cambia
+const REGION_VISITA = (() => {
+  var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+  if(/^Europe\/|^Atlantic\/(Canary|Madeira|Azores|Reykjavik|Faroe)|^Arctic\//.test(tz))return 'eu';
+  if(/^(US|Canada)\/|^America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Anchorage|Detroit|Boise|Juneau|Sitka|Nome|Menominee|Indiana|Kentucky|North_Dakota|Toronto|Vancouver|Edmonton|Winnipeg|Halifax|St_Johns|Regina|Montreal|Moncton|Whitehorse|Yellowknife|Iqaluit)|^Pacific\/Honolulu/.test(tz))return 'us';
+  return 'latam';
 })();
 let lang = (()=>{
   try { const q = new URLSearchParams(location.search).get("lang"); if (q && LANGS.includes(q)) return q; } catch(e) {}
@@ -617,7 +615,7 @@ let lang = (()=>{
   const n = (navigator.language||"es").slice(0,2).toLowerCase();
   return LANGS.includes(n) ? n : "es";
 })();
-let region = regionFromSite || REGION_BY_LANG[lang];
+const region = REGION_VISITA;
 
 const S = {tipo:1, ticket:REGIONS[region].ticket, msgs:20, late:0.3, google:2, web:2, hours:6, ads:3, social:2};
 let touchedTicket = false;
@@ -823,7 +821,6 @@ function renderAll(){
 }
 document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => {
   lang = b.dataset.lang; store("avej-lang", lang);
-  if (!regionFromSite) region = REGION_BY_LANG[lang];
   renderAll();
 }));
 

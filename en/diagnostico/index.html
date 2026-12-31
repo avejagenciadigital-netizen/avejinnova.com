@@ -237,7 +237,7 @@ footer a{color:var(--ink);}
 <div class="geo" id="geo" hidden role="dialog" aria-modal="true" aria-labelledby="geo-title">
   <div class="geo-box">
     <p class="geo-title" id="geo-title">Where are you visiting from?</p>
-    <p class="geo-sub">We'll show you the page in your language and prices for your country.</p>
+    <p class="geo-sub">We'll show you the page in your language.</p>
     <div class="geo-grid" id="geo-grid"></div>
   </div>
 </div>
@@ -276,7 +276,7 @@ function aplicarPais(code, sinRedirigir){
   var p=pais(code); if(!p) return false;
   try{ localStorage.setItem('avej-pais', code); }catch(e){}
   document.getElementById('flag-now').textContent=p[1];
-  aplicarRegion(p[3]);
+  aplicarRegion(regionPorZonaHoraria()); /* el precio depende de dónde está el visitante, no del país que elija */
   if(p[4]!==IDIOMA && !sinRedirigir){ location.replace(rutaIdioma(p[4])+location.search+location.hash); return true; }
   return false;
 }
