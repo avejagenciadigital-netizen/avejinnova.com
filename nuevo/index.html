@@ -392,7 +392,6 @@ main section[id]{scroll-margin-top:var(--hdr,112px);}
       <li>Reel antes/después con tu marca, listo para anunciar tu reforma</li>
       <li>Guía práctica de decoración por temporadas y fechas especiales</li>
       <li>Plan por etapas: qué hacer con poco, con algo más y con todo el presupuesto</li>
-      <li>Videollamada de 45 minutos para revisar tu propuesta</li>
       <li>2 ajustes y entrega en 4 días hábiles</li>
     </ul>
     <button type="button" class="btn btn-ghost btn-block" data-buy="premium">Elegir Premium</button>
@@ -782,7 +781,7 @@ var CONFIG = {
 var PLANES = {
   ie:      {nombre:'Idea Express',  desc:'1 propuesta + 5 mejoras · 48 h', estilos:1},
   pro:     {nombre:'Kit Local Pro', desc:'3 propuestas + plano + materiales + presupuesto · 5 días hábiles', estilos:3},
-  premium: {nombre:'Premium',       desc:'Kit Local Pro + branding + tour + reel + guía por temporadas + videollamada · 4 días hábiles', estilos:3},
+  premium: {nombre:'Premium',       desc:'Kit Local Pro + branding + tour + reel + guía por temporadas · 4 días hábiles', estilos:3},
   hogar:   {nombre:'Kit Hogar',     desc:'3 propuestas + video + plano + materiales + presupuesto', estilos:3}
 };
 var REGIONES = {latam:'Latinoamérica', eu:'España y Europa', us:'EE. UU. y Canadá'};
@@ -798,6 +797,8 @@ function detectRegion(){
   if(/^(US|Canada)\/|^America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Anchorage|Detroit|Boise|Juneau|Sitka|Nome|Menominee|Indiana|Kentucky|North_Dakota|Toronto|Vancouver|Edmonton|Winnipeg|Halifax|St_Johns|Regina|Montreal|Moncton|Whitehorse|Yellowknife|Iqaluit)|^Pacific\/Honolulu/.test(tz))return 'us';
   return 'latam';
 }
+/* desde el 1 de enero de 2027 (Bogotá): +70 % sobre diciembre */
+if(Date.now()>=Date.UTC(2027,0,1,5)){ var ENERO={ie:{latam:'US$21,99',eu:'26,99 €',us:'US$33,99'},pro:{latam:'US$42,49',eu:'55,99 €',us:'US$67,99'},premium:{latam:'US$77,99',eu:'101,99 €',us:'US$118,99'},hogar:{latam:'US$42,49',eu:'55,99 €',us:'US$67,99'}}; for(var k in ENERO) CONFIG.precios[k]=ENERO[k]; }
 function precio(plan){ return CONFIG.precios[plan][STATE.region]; }
 function setRegion(r){
   STATE.region = r;

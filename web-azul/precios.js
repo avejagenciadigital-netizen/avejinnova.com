@@ -25,6 +25,13 @@
   inst1:{latam:'US$100',eu:'130 €',us:'US$170'},
   inst2:{latam:'US$120',eu:'156 €',us:'US$204'}
  };
+ // desde el 1 de enero de 2027, 00:00 de Bogota: diseno de locales y casa, +70 % sobre diciembre
+ if(Date.now()>=Date.UTC(2027,0,1,5)){
+  var ENERO={ie:{latam:'US$21,99',eu:'26,99 €',us:'US$33,99'},pro:{latam:'US$42,49',eu:'55,99 €',us:'US$67,99'},premium:{latam:'US$77,99',eu:'101,99 €',us:'US$118,99'},hogar:{latam:'US$42,49',eu:'55,99 €',us:'US$67,99'}};
+  for(var k in ENERO)PRECIOS[k]=ENERO[k];
+  document.querySelectorAll('[data-enero]').forEach(function(el){el.textContent=el.getAttribute('data-enero')});
+  document.querySelectorAll('[data-wa-enero]').forEach(function(el){el.setAttribute('data-wa',el.getAttribute('data-wa-enero'))});
+ }
  // enlaces de pago de Hotmart, copiados de la portada actual (CONFIG.pagos)
  var PAGOS={
   ie:{latam:'https://pay.hotmart.com/T108238666H?off=9upsyvk0',eu:'https://pay.hotmart.com/T108238666H?off=dd7fpvhu',us:'https://pay.hotmart.com/T108238666H?off=vu4e42yb'},

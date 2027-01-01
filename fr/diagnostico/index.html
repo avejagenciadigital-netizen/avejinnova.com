@@ -246,6 +246,7 @@ footer a{color:var(--ink);}
 /* ===== País: define región de precio e idioma, con la misma lógica de la portada ===== */
 var IDIOMA='fr';
 var PRECIOS={ie:{latam:'US$12,99',eu:'15,99 €',us:'US$19,99'},pro:{latam:'US$24,99',eu:'32,99 €',us:'US$39,99'},premium:{latam:'US$45,99',eu:'59,99 €',us:'US$69,99'}};
+if(Date.now()>=Date.UTC(2027,0,1,5))PRECIOS={ie:{latam:'US$21,99',eu:'26,99 €',us:'US$33,99'},pro:{latam:'US$42,49',eu:'55,99 €',us:'US$67,99'},premium:{latam:'US$77,99',eu:'101,99 €',us:'US$118,99'}}; /* precios de enero, +70 % */
 var PAGOS={premium:{latam:'https://pay.hotmart.com/A108239366T?off=sphb5em6', eu:'https://pay.hotmart.com/A108239366T?off=18wqag66', us:'https://pay.hotmart.com/A108239366T?off=5fazkmzw'}};
 var PAISES=[ ['CO','🇨🇴','Colombia','latam','es'],['MX','🇲🇽','Mexique','latam','es'],['VE','🇻🇪','Venezuela','latam','es'], ['PE','🇵🇪','Pérou','latam','es'],['CL','🇨🇱','Chili','latam','es'],['AR','🇦🇷','Argentine','latam','es'], ['EC','🇪🇨','Équateur','latam','es'],['DO','🇩🇴','Rép. dominicaine','latam','es'],['PA','🇵🇦','Panama','latam','es'], ['CR','🇨🇷','Costa Rica','latam','es'],['GT','🇬🇹','Guatemala','latam','es'],['BR','🇧🇷','Brésil','latam','pt'], ['US','🇺🇸','États-Unis','us','en'],['CA','🇨🇦','Canada','us','en'],['ES','🇪🇸','Espagne','eu','es'], ['FR','🇫🇷','France','eu','fr'],['PT','🇵🇹','Portugal','eu','pt'],['EU','🇪🇺','Autre pays d’Europe','eu','en'], ['LA','🌎','Autre pays d’Amérique latine','latam','es'],['OT','🌐','Autre pays','us','en'] ];
 function rutaIdioma(l){ return l==='es' ? '/diagnostico/' : '/'+l+'/diagnostico/'; }
